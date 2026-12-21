@@ -1,0 +1,29 @@
+{
+	"$comment": "Rules for the bash cell's risk flag. It only colours the cell; it never blocks a command. red: destroys data or cannot be undone. amber: needs care. Fields: command (basename, trailing * for a prefix), sub (words in order), flags (each entry: alternatives split by |, one letter matches inside -rf clusters, longer names match --name), args (any word matches: exact, prefix=, or /regex/), unless (no word may match), pipeFrom (reads a pipe from one of these), ignorePaths (no match when every operand starts with one of these). Optional top-level redirect object (level, why, ignore: path prefixes) flags `> file`; it is left out because it fired on 1 in 100 commands, mostly scratch files. Reload pi after editing.",
+	"rules": [
+		{ "level": "red", "why": "recursive forced delete", "command": "rm", "flags": ["r|R|recursive", "f|force"], "ignorePaths": ["/tmp/", "/private/tmp/", "/var/folders/", "$TMPDIR", "${TMPDIR", "$tmp", "${tmp", "$TMP"] },
+		{ "level": "red", "why": "find deletes what it matches", "command": "find", "args": ["-delete"] },
+		{ "level": "red", "why": "discards uncommitted changes", "command": "git", "sub": ["reset"], "args": ["--hard"] },
+		{ "level": "red", "why": "deletes untracked files", "command": "git", "sub": ["clean"], "flags": ["f|force"] },
+		{ "level": "red", "why": "rewrites the remote branch", "command": "git", "sub": ["push"], "flags": ["f|force"], "unless": ["/^--force-with-lease/"] },
+		{ "level": "red", "why": "discards uncommitted changes", "command": "git", "sub": ["checkout"], "args": ["--", "."], "unless": ["-b", "-B"] },
+		{ "level": "red", "why": "discards uncommitted changes", "command": "git", "sub": ["restore"], "args": ["."] },
+		{ "level": "red", "why": "deletes a branch that may be unmerged", "command": "git", "sub": ["branch"], "args": ["-D"] },
+		{ "level": "red", "why": "drops stashed work", "command": "git", "sub": ["stash"], "args": ["drop", "clear"] },
+		{ "level": "red", "why": "writes a raw device or file", "command": "dd", "args": ["of="] },
+		{ "level": "red", "why": "formats a filesystem", "command": ["mkfs*", "newfs*"] },
+		{ "level": "red", "why": "erases or repartitions a disk", "command": "diskutil", "args": ["eraseDisk", "eraseVolume", "partitionDisk", "zeroDisk", "secureErase"] },
+		{ "level": "red", "why": "deletes cluster resources", "command": "kubectl", "sub": ["delete"] },
+		{ "level": "red", "why": "destroys infrastructure", "command": ["terraform", "tofu"], "sub": ["destroy"] },
+		{ "level": "red", "why": "drops or empties a table", "command": ["psql", "mysql", "sqlite3", "duckdb"], "args": ["/\\b(drop|truncate)\\s+(table|database|schema)\\b/i", "/\\bdelete\\s+from\\s+\\w+\\s*;?\\s*$/i"] },
+		{ "level": "amber", "why": "runs as root", "command": ["sudo", "doas"] },
+		{ "level": "amber", "why": "runs a downloaded script", "command": ["sh", "bash", "zsh", "dash"], "pipeFrom": ["curl", "wget"] },
+		{ "level": "amber", "why": "runs a dynamic string", "command": "eval" },
+		{ "level": "amber", "why": "changes permissions recursively", "command": ["chmod", "chown", "chgrp"], "flags": ["R|recursive"] },
+		{ "level": "amber", "why": "deletes files", "command": "xargs", "args": ["rm"] },
+		{ "level": "amber", "why": "publishes a package", "command": ["npm", "pnpm", "yarn", "cargo", "twine", "gem"], "args": ["publish", "upload", "push"] },
+		{ "level": "amber", "why": "prunes docker data", "command": "docker", "args": ["prune"] },
+		{ "level": "amber", "why": "rewrites history", "command": "git", "sub": ["rebase"] },
+		{ "level": "amber", "why": "rewrites the last commit", "command": "git", "sub": ["commit"], "args": ["--amend"] }
+	]
+}

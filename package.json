@@ -1,0 +1,29 @@
+{
+	"name": "dynamic-bash-cell",
+	"version": "0.1.0",
+	"license": "MIT",
+	"type": "module",
+	"description": "A pi extension that draws the bash tool cell by command kind and runs the shell code blocks in the transcript. Built on neo-pi.",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"neo-pi",
+		"bash"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/EJX537/dynamic-bash-cell.git"
+	},
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"dependencies": {
+		"neo-pi": "^0.1.0"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*"
+	}
+}
