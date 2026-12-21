@@ -1,6 +1,6 @@
 {
 	"name": "dynamic-bash-cell",
-	"version": "0.1.1",
+	"version": "0.1.0",
 	"license": "MIT",
 	"type": "module",
 	"description": "A pi extension that draws the bash tool cell by command kind and runs the shell code blocks in the transcript. Built on neo-pi.",
