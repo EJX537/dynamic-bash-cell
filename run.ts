@@ -15,7 +15,7 @@
  * The cell menu offers the action: `registerCellAction` adds it to the `code` kind through
  * `neo-pi`, so every cell that shows a fence gets it, whoever draws the block. The menu runs it, and
  * so does the `cell.run` command, which dynamic-bash-cell registers through neo-pi's api. No key is
- * bound: `r` in the session is input-enhanced's, and neo-pi cannot yet bind a key per cell kind.
+ * bound: `r` in the session is neo-pi-inline-editor's, and neo-pi cannot yet bind a key per cell kind.
  */
 
 import { spawn } from "node:child_process";
