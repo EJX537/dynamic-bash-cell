@@ -13,9 +13,9 @@
  * check uses the login shell's own `PATH`, read once per session.
  *
  * The cell menu offers the action: `registerCellAction` adds it to the `code` kind through
- * `neo-pi`, so every cell that shows a fence gets it, whoever draws the block. neo-pi makes
- * it a command (`cell.run`) and a key (`r` in the session), so dynamic-bash-cell registers both through
- * neo-pi's api.
+ * `neo-pi`, so every cell that shows a fence gets it, whoever draws the block. The menu runs it, and
+ * so does the `cell.run` command, which dynamic-bash-cell registers through neo-pi's api. No key is
+ * bound: `r` in the session is input-enhanced's, and neo-pi cannot yet bind a key per cell kind.
  */
 
 import { spawn } from "node:child_process";
@@ -126,15 +126,10 @@ export function installRun(pi: ExtensionAPI): void {
 	});
 }
 
-/** Publish `cell.run` and its `r` key through neo-pi's api. */
+/** Publish `cell.run` through neo-pi's api. A user binds it with neo-pi's config. */
 function publishCommand(): void {
 	const command: Command<PiHost> = { description: "Run the code block", run: (host) => runCursorCell(host) };
 	neo.keys.registerCommand(COMMAND, command);
-	neo.keys.setLayer({
-		source: "dynamic-bash-cell",
-		priority: neo.keys.EXTENSION_PRIORITY,
-		bindings: { "session:normal": { r: COMMAND } },
-	});
 }
 
 /** The run action of the cell under neo-pi's cursor; undefined when there is no cursor, or no such action. */

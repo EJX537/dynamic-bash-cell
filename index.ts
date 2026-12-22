@@ -10,8 +10,8 @@
  * Expanded (`ctrl+o` or a click), it shows everything.
  *
  * `run.ts` adds the `run` action to a shell code block through `neo-pi`'s `registerCellAction`, and draws what it
- * prints as a finished cell of the same layout. neo-pi turns that action into the `cell.run`
- * command and the `r` key, which this extension registers through neo-pi's api when it is there.
+ * prints as a finished cell of the same layout. The cell menu runs it, and so does the `cell.run`
+ * command, which this extension registers through neo-pi's api when it is there. No key is bound.
  */
 
 import type { ExtensionAPI, Theme, ToolRenderers } from "@earendil-works/pi-coding-agent";

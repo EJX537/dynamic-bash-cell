@@ -13,7 +13,7 @@ untouched.
   [`docs/chains.md`](docs/chains.md).
 - **Risk flag:** a red or amber mark on commands that destroy data or need care. It only colours
   the cell and never blocks a command. The rules live in `risk.json`.
-- **Run:** a shell code block in a reply gets a `run` action and the `r` key through neo-pi.
+- **Run:** a shell code block in a reply gets a `run` action through neo-pi: the cell menu (`.`) runs it, and so does the `cell.run` command. No key is bound by default.
   The code runs in your login shell, outside pi's sandbox, and its output stays out of the
   model's context. This needs an extension that draws code blocks as cells through neo-pi's
   `registerCodeRenderer`. neo-pi does not draw them itself, so with neo-pi and this extension
