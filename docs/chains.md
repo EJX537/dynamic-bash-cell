@@ -38,8 +38,6 @@ While the command runs, the stage takes only the rows the output fills, up to 5:
 ▌   ⌕ Search  "foo" in src                                     2/4
 ▌     │ src/a.ts:12: const foo = …
 ▌     │ src/b.ts:4:  foo()
-▌
-▌
 ```
 
 - One progress row names every step. Done steps are ticked, the active step is bright, and
@@ -49,7 +47,7 @@ While the command runs, the stage takes only the rows the output fills, up to 5:
   output's last lines.
 - A command that has printed nothing claims no stage rows, so a silent command takes only its
   header and its command rows.
-- Only the shown lines are styled, so a highlighter never runs over the whole output on each
+- Only the shown lines are styled, with up to 8 above them for a highlighter's context, so a highlighter never runs over the whole output on each
   100 ms update.
 
 ## Finished: the step rows
@@ -90,6 +88,4 @@ Measured on this machine, single process:
 | pi's `highlightCode`, 2,000 lines of TypeScript | 33 ms |
 | pi's `highlightCode`, 60 lines | 0.9 ms |
 
-So the stage styles only its own lines, and a finished chain styles each slice once.
-
-The mockup is `/tmp/bc/mock/index.html`, built by `/tmp/bc/mock/gen.mjs`.
+So the stage styles only its own lines and that context, and a finished chain styles each slice once.
