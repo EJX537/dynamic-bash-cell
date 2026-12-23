@@ -305,6 +305,12 @@ export class OutlineFold {
 		return this.toggleAt(event.y) ? { handled: true } : undefined;
 	}
 
+	/** The rows of the entry on `row` of the cell, its head and its open body. */
+	itemAt(row: number): ReturnType<FoldList["itemAt"]> {
+		const item = this.list.itemAt(row - this.top);
+		return item && { top: item.top + this.top, height: item.height };
+	}
+
 	/** Open or close the entry on `row` of the cell; a click and a key both come here. */
 	toggleAt(row: number): boolean {
 		const before = new Set(this.open);

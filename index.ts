@@ -170,6 +170,11 @@ class BashCell implements Component {
 		return this.toggleAt(event.y) ? { handled: true } : undefined;
 	}
 
+	/** The rows of the outline entry on `row`, its head and its open body. */
+	itemAt(row: number) {
+		return this.cache?.fold?.itemAt(row);
+	}
+
 	/** Open or close the outline entry on `row` of the cell; a key and a click both come here. */
 	toggleAt(row: number): boolean {
 		if (!this.cache?.fold?.toggleAt(row)) return false;
